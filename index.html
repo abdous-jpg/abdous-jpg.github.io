@@ -151,6 +151,31 @@
   footer a { color: var(--muted); }
   footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--muted); text-align: center; }
 
+
+  /* Bandes de couleur */
+  .kind { color: var(--clay); font-weight: 500; }
+  .card.feat { background: var(--accent-dk); border-color: var(--accent-dk); color: #f6f3ee; }
+  .card.feat .kind { color: #e9c99b; }
+  .card.feat p { color: #d6e6e2; }
+  .card.feat .stack span { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #e3efec; }
+  .card.feat a.repo { color: #e9c99b; }
+  .card.feat:hover { border-color: #e9c99b; }
+  #competences { background: #1d4744; border-top: 0; color: #f6f3ee; }
+  #competences .label { color: #e9c99b; }
+  #competences h4 { color: #e9c99b; }
+  #competences .skills ul { color: #d6e6e2; }
+  .contact { background: var(--clay); color: #fff; border-top: 0; }
+  .contact .label { color: #f6dcc9; }
+  .contact p { color: #fbe9de; }
+  .contact .btn { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
+  .contact .btn:hover { border-color: #fff; }
+  .contact .btn.main { background: #fff; border-color: #fff; color: var(--clay); }
+  .contact .btn.main:hover { background: #fbe9de; }
+  .contact #mailtxt { color: #f6dcc9 !important; }
+  footer { background: #1f2a2e; color: #b9c0c2; border-top: 0; }
+  footer a { color: #e9c99b; }
+  .step:nth-child(odd)::before { border-color: var(--clay); }
+
   @media (max-width: 640px) {
     nav ul { gap: 16px; }
     nav ul li:nth-child(2), nav ul li:nth-child(3) { display: none; }
