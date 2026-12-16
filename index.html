@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdou Sakirou Salifou · Calcul haute performance et simulation</title>
+<meta name="claude:search" content="Site portfolio personnel d'un étudiant en Master 2 calcul haute performance et simulation. On y parcourt ses projets (HPC, GPU, simulation, IA), ses compétences, son parcours et un contact pour un stage. Thème sombre avec une simulation de chaleur 2D animée en fond. Aussi appelé site CV, page perso de développeur.">
+<meta name="description" content="Étudiant en M2 CHPS à l'UPVD. Simulation numérique, HPC, data. Recherche un stage de fin d'études à partir de février 2027.">
+<link rel="canonical" href="https://abdous-jpg.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f3ee">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdous-jpg.github.io/">
+<meta property="og:title" content="Abdou Sakirou Salifou · Calcul haute performance et simulation">
+<meta property="og:description" content="Étudiant en M2 CHPS. Simulation numérique, HPC, data. Disponible pour un stage dès février 2027.">
+<meta property="og:image" content="https://abdous-jpg.github.io/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+  :root {
+    --bg: #f6f3ee;
+    --paper: #fffdf9;
+    --line: #e2dcd2;
+    --text: #1f2a2e;
+    --soft: #4a5459;
+    --muted: #747c80;
+    --accent: #1e6b64;
+    --accent-dk: #164f4a;
+    --tint: #e3efec;
+    --clay: #a8573a;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,243,238,.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 500; font-size: 15px; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav ul a { text-decoration: none; color: var(--soft); font-size: 15px; transition: color .2s; }
+  nav ul a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { position: relative; padding: 90px 0 70px; overflow: hidden; }
+  #heat { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--bg) 28%, rgba(246,243,238,.6) 68%, rgba(246,243,238,.1));
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .tag {
+    font-size: 14px; color: var(--accent-dk);
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--tint);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 28px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(38px, 6.5vw, 66px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; max-width: 720px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { margin-top: 24px; max-width: 560px; color: var(--soft); font-size: 19px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 500; font-size: 15px;
+    padding: 12px 22px; border-radius: 8px; border: 1px solid #cfc7ba; background: var(--paper);
+    transition: transform .15s, border-color .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--text); }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.main:hover { background: var(--accent-dk); border-color: var(--accent-dk); }
+  .hint { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  .label { font-size: 14px; font-weight: 500; color: var(--clay); margin-bottom: 8px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.01em; margin-bottom: 40px; }
+
+  /* Projets */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 26px; display: flex; flex-direction: column;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .card:hover { border-color: #cfc7ba; transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(31,42,46,.25); }
+  .card.feat { grid-column: 1 / -1; background: var(--tint); border-color: #c9ddd8; }
+  .kind { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .card h3 { font-size: 21px; margin-bottom: 10px; line-height: 1.3; }
+  .card p { color: var(--soft); font-size: 15.5px; flex: 1; }
+  .card.feat p { max-width: 720px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 16px; }
+  .stack span {
+    font-family: var(--mono); font-size: 12px; color: var(--soft);
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 3px 9px; border-radius: 5px;
+  }
+  .card.feat .stack span { background: var(--paper); }
+  .card a.repo { font-family: var(--mono); font-size: 13px; color: var(--accent); text-decoration: none; }
+  .card a.repo:hover { text-decoration: underline; }
+
+  /* Compétences */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 30px 24px; }
+  .skills h4 { font-size: 15px; color: var(--accent-dk); font-weight: 700; margin-bottom: 10px; }
+  .skills ul { list-style: none; color: var(--soft); font-size: 15.5px; }
+  .skills li { padding: 3px 0; }
+
+  /* Parcours */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: #cfc7ba; }
+  .step { position: relative; margin-bottom: 34px; }
+  .step::before {
+    content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+  }
+  .when { font-size: 14px; color: var(--muted); }
+  .step h3 { font-size: 19px; margin: 2px 0 4px; }
+  .step p { color: var(--soft); font-size: 15.5px; max-width: 680px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 100px 0; background: var(--paper); }
+  .contact h2 { margin-bottom: 16px; }
+  .contact p { color: var(--soft); max-width: 520px; margin: 0 auto 32px; }
+  .contact .cta { justify-content: center; }
+  footer a { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 16px; }
+    nav ul li:nth-child(2), nav ul li:nth-child(3) { display: none; }
+    .hero { padding: 64px 0 52px; }
+    .hero::after { background: linear-gradient(180deg, rgba(246,243,238,.35), var(--bg) 85%); }
+    section { padding: 60px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">abdou<span>.</span>sakirou</a>
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="heat" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span>Disponible pour un stage dès février 2027</div>
+    <h1>Abdou Sakirou Salifou.<br>Je fais tourner des <em>simulations</em> vite.</h1>
+    <p class="lead">Étudiant en Master 2 Calcul Haute Performance et Simulation à l'Université de Perpignan. Je code des solveurs numériques, je les parallélise et je mesure ce qu'ils valent.</p>
+    <div class="cta">
+      <a class="btn main" href="#projets">Voir mes projets</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      <a class="btn" href="https://github.com/abdous-jpg" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/salifou-abdou-sakirou-b1877024b" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="hint">En fond : une équation de la chaleur 2D résolue en direct. Passez la souris ou le doigt dessus.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="label">Projets</div>
+    <h2>Ce que j'ai construit</h2>
+    <div class="grid">
+
+      <article class="card feat">
+        <div class="kind">IA appliquée + simulation · projet réel</div>
+        <h3>Léa, agent vocal de réservation pour restaurant</h3>
+        <p>Un agent IA qui répond au téléphone et prend les réservations du restaurant Les Brunettes, à Perpignan. Le restaurant a validé le projet. J'y ai ajouté un volet HPC : une simulation Monte Carlo des appels entrants (processus de Poisson, formule d'Erlang B), calculée en parallèle, pour dimensionner le nombre de lignes.</p>
+        <div class="stack"><span>Python</span><span>IA vocale</span><span>Monte Carlo</span><span>Erlang B</span><span>calcul parallèle</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/lea-agent-vocal" target="_blank" rel="noopener">→ github.com/abdous-jpg/lea-agent-vocal</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">HPC · GPU</div>
+        <h3>Équation de Poisson 2D en Fortran, du CPU au GPU</h3>
+        <p>Solveur de Jacobi en Fortran moderne, vérifié sur solution exacte (ordre 2), tests automatiques. OpenMP : ×2,9 sur 4 cœurs. Portage GPU par OpenMP offload : ×29 en double précision, ×54 en simple sur NVIDIA T4.</p>
+        <div class="stack"><span>Fortran</span><span>OpenMP</span><span>GPU offload</span><span>GitHub Actions</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/poisson-2d-fortran-gpu" target="_blank" rel="noopener">→ poisson-2d-fortran-gpu</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Deep learning · imagerie médicale</div>
+        <h3>Organes en 3D sur scanner : 2D contre 3D</h3>
+        <p>OrganMNIST3D, 11 organes. CNN 2D, 2,5D et 3D sur 3 graines, entraînés sur GPU T4. Le 3D est le plus précis (0,917) mais fragile au bruit. Le 2,5D fait 0,881 pour 9 fois moins d'énergie.</p>
+        <div class="stack"><span>PyTorch</span><span>CNN 3D</span><span>GPU</span><span>énergie</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/ct-organes-3d" target="_blank" rel="noopener">→ ct-organes-3d</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Data science · séries temporelles</div>
+        <h3>Prévision des ventes avec un modèle de fondation</h3>
+        <p>48 séries quotidiennes, horizon 28 jours. Méthodes naïves, Holt-Winters, gradient boosting et Chronos-Bolt en zéro-shot. Chronos gagne partout (MASE 0,87 contre 0,94), avec des quantiles calibrés.</p>
+        <div class="stack"><span>Python</span><span>Chronos</span><span>gradient boosting</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/prevision-ventes" target="_blank" rel="noopener">→ prevision-ventes</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">LLM · évaluation</div>
+        <h3>Agent SQL + RAG avec un LLM local</h3>
+        <p>Un LLM local (Ollama, Qwen 2.5) écrit le SQL sur une base de ventes. Le RAG lui donne les règles métier. 15 questions, 3 versions comparées : justesse, temps, tokens, énergie. Avec le RAG, le modèle 3b passe de 1 à 6 bonnes réponses.</p>
+        <div class="stack"><span>Ollama</span><span>RAG</span><span>SQL</span><span>Python</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/agent-sql-rag" target="_blank" rel="noopener">→ agent-sql-rag</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Optimisation combinatoire · stage M1</div>
+        <h3>Problème du voyageur de commerce</h3>
+        <p>Stage au laboratoire LAMPS. Force brute exacte contre heuristique de l'arbre couvrant minimum (Prim, Fleury), en C. Écart à l'optimum mesuré jusqu'à 12 villes (9 à 21 % en moyenne), temps jusqu'à 1 000 villes.</p>
+        <div class="stack"><span>C</span><span>graphes</span><span>heuristiques</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/tsp-optimisation" target="_blank" rel="noopener">→ tsp-optimisation</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Simulation · santé</div>
+        <h3>Propagation électrique dans le cœur</h3>
+        <p>Simulation 2D de l'onde électrique cardiaque. Modèle d'EDP, discrétisation et visualisation de la propagation.</p>
+        <div class="stack"><span>EDP</span><span>différences finies</span><span>Python</span></div>
+        <a class="repo" href="https://github.com/abdous-jpg/coeur-2d" target="_blank" rel="noopener">→ coeur-2d</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="label">Compétences</div>
+    <h2>Mes outils</h2>
+    <div class="skills">
+      <div>
+        <h4>Langages</h4>
+        <ul><li>Python (NumPy, SciPy, pandas)</li><li>C et C++</li><li>Fortran</li><li>Julia</li><li>R, SQL, MATLAB</li></ul>
+      </div>
+      <div>
+        <h4>Calcul parallèle</h4>
+        <ul><li>MPI</li><li>OpenMP</li><li>CUDA</li><li>Profilage : perf, gprof, Valgrind</li><li>Optimisation cache (tiling)</li></ul>
+      </div>
+      <div>
+        <h4>Méthodes numériques</h4>
+        <ul><li>Différences finies, éléments finis</li><li>Jacobi, gradient conjugué</li><li>Newton, Uzawa, gradient projeté</li><li>Monte Carlo</li><li>GetFEM++</li></ul>
+      </div>
+      <div>
+        <h4>Data et IA</h4>
+        <ul><li>PyTorch, TensorFlow</li><li>LLM locaux (Ollama), RAG</li><li>Séries temporelles</li><li>Spark, Hadoop</li><li>NoSQL, Neo4j</li><li>HDF5</li></ul>
+      </div>
+      <div>
+        <h4>Environnement</h4>
+        <ul><li>Linux</li><li>Git, GitHub Actions</li><li>Jupyter</li><li>ParaView</li><li>LaTeX</li></ul>
+      </div>
+      <div>
+        <h4>Langues</h4>
+        <ul><li>Français : natif</li><li>Anglais : B1, en progression</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="label">Parcours</div>
+    <h2>D'où je viens</h2>
+    <div class="timeline">
+      <div class="step">
+        <div class="when">2026 → 2027</div>
+        <h3>Master 2 CHPS · Université de Perpignan</h3>
+        <p>Programmation parallèle avancée, validation numérique, calcul scientifique pour l'optimisation, HPC pour l'IA, green computing, calcul quantique.</p>
+      </div>
+      <div class="step">
+        <div class="when">mai → juillet 2026</div>
+        <h3>Stage de recherche · Laboratoire LAMPS</h3>
+        <p>Problème du voyageur de commerce en C : force brute exacte contre heuristique de l'arbre couvrant minimum. Rapport et soutenance devant jury.</p>
+      </div>
+      <div class="step">
+        <div class="when">2025 → 2026</div>
+        <h3>Master 1 CHPS · Université de Perpignan</h3>
+        <p>Double formation informatique et mathématiques pour le HPC.</p>
+      </div>
+      <div class="step">
+        <div class="when">2022 → 2025</div>
+        <h3>Licence de mathématiques · Université de Perpignan</h3>
+        <p>La base de tout le reste.</p>
+      </div>
+      <div class="step">
+        <div class="when">depuis novembre 2023</div>
+        <h3>Second de cuisine · Les Brunettes, Perpignan</h3>
+        <p>En parallèle des études. Chef de cuisine de janvier à septembre 2026 après le départ du chef. Gérer une équipe et tenir les délais d'un service, je sais faire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2>On en parle ?</h2>
+    <p>Je cherche un stage de fin d'études de 4 à 6 mois à partir de février 2027. Développement, data science, modélisation ou calcul scientifique. Paris, Lyon, Toulouse, ou ailleurs en France.</p>
+    <div class="cta">
+      <a class="btn main" id="mail" href="#contact">M'écrire</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Mon CV</a>
+      <a class="btn" href="https://github.com/abdous-jpg" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/salifou-abdou-sakirou-b1877024b" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p id="mailtxt" style="margin-top:24px;font-size:15px;color:var(--muted)">abdousakirou.salifou [at] etudiant.univ-perp.fr</p>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Abdou Sakirou Salifou · <a href="mentions-legales.html">Mentions légales et confidentialité</a></footer>
+
+<script>
+// Adresse e-mail assemblée au chargement, pour limiter les robots qui collectent les adresses.
+(function () {
+  const a = ['abdousakirou.salifou', 'etudiant.univ-perp.fr'].join('@');
+  document.getElementById('mail').href = 'mailto:' + a;
+  document.getElementById('mailtxt').textContent = a;
+})();
+// Équation de la chaleur 2D, schéma explicite (Jacobi), dans le fond du hero.
+(function () {
+  const cv = document.getElementById('heat');
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NX = 160, NY = 80;
+  let u = new Float32Array(NX * NY), v = new Float32Array(NX * NY);
+  const off = document.createElement('canvas');
+  off.width = NX; off.height = NY;
+  const octx = off.getContext('2d');
+  const img = octx.createImageData(NX, NY);
+  let mouse = null, t = 0;
+
+  // Palette froide → chaude
+  const stops = [[246,243,238],[214,232,227],[120,178,168],[30,107,100],[168,87,58],[120,50,35]];
+  const lut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255 * (stops.length - 1), k = Math.min(Math.floor(x), stops.length - 2), f = x - k;
+    for (let c = 0; c < 3; c++) lut[i*3+c] = stops[k][c] + (stops[k+1][c] - stops[k][c]) * f;
+  }
+
+  function resize() { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  function point(e) {
+    const r = cv.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    mouse = [ (p.clientX - r.left) / r.width * NX, (p.clientY - r.top) / r.height * NY ];
+  }
+  const hero = cv.parentElement;
+  hero.addEventListener('mousemove', point);
+  hero.addEventListener('touchmove', point, { passive: true });
+  hero.addEventListener('mouseleave', () => mouse = null);
+
+  function source(x, y, r, val) {
+    for (let j = Math.max(1, (y - r) | 0); j < Math.min(NY - 1, y + r); j++)
+      for (let i = Math.max(1, (x - r) | 0); i < Math.min(NX - 1, x + r); i++)
+        if ((i - x) ** 2 + (j - y) ** 2 < r * r) u[j * NX + i] = val;
+  }
+
+  function step() {
+    t += 0.01;
+    // sources mobiles
+    source(NX * (0.7 + 0.18 * Math.cos(t)), NY * (0.5 + 0.3 * Math.sin(t * 1.3)), 4, 1);
+    source(NX * (0.85 + 0.1 * Math.sin(t * 0.7)), NY * (0.3 + 0.2 * Math.cos(t * 0.9)), 3, 0.8);
+    if (mouse) source(mouse[0], mouse[1], 5, 1);
+    for (let it = 0; it < 6; it++) {
+      for (let j = 1; j < NY - 1; j++) {
+        const r = j * NX;
+        for (let i = 1; i < NX - 1; i++) {
+          const k = r + i;
+          v[k] = 0.996 * (u[k] + 0.24 * (u[k-1] + u[k+1] + u[k-NX] + u[k+NX] - 4 * u[k]));
+        }
+      }
+      const tmp = u; u = v; v = tmp;
+    }
+  }
+
+  function draw() {
+    const d = img.data;
+    for (let k = 0; k < NX * NY; k++) {
+      const q = Math.min(255, Math.max(0, (Math.sqrt(u[k]) * 255) | 0)) * 3;
+      d[k*4] = lut[q]; d[k*4+1] = lut[q+1]; d[k*4+2] = lut[q+2]; d[k*4+3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, cv.width, cv.height);
+  }
+
+  let visible = true, running = false;
+  function loop() {
+    if (!visible || document.hidden) { running = false; return; }
+    step(); draw(); requestAnimationFrame(loop);
+  }
+  function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) start(); }).observe(cv);
+  document.addEventListener('visibilitychange', start);
+  if (reduce) { for (let n = 0; n < 200; n++) step(); draw(); } else start();
+})();
+</script>
+</body>
+</html>
